@@ -3,7 +3,7 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "features": {
+  "features": {SELECT * FROM playlist;SELECT * FROM righe_playlist;
     "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
   },
   "forwardPorts": [4200, 5000],
