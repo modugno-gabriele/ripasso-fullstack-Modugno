@@ -10,4 +10,7 @@ private http = inject(HttpClient);
 
   getBrani(): Observable<Brano[]> {
     return this.http.get<Brano[]>(this.url);
-  }}
+  }
+  getBrano(id: number): Observable<Brano> {
+    return this.http.get<Brano>(`${this.url}/${id}`);
+   }}

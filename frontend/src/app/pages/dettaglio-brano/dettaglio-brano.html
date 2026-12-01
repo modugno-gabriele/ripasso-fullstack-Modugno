@@ -1,0 +1,10 @@
+@if (errore()) {
+  <p>{{ errore() }}</p>
+} @else if (brano(); as b) {
+  <h2>{{ b.nome }}</h2>
+  <!-- aggiungi qui gli altri campi -->
+} @else {
+  <p>Caricamento...</p>
+}
+
+<a routerLink="/">← Torna alla lista</a>
