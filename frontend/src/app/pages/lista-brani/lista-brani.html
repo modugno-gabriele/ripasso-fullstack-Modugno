@@ -8,6 +8,7 @@
       <h3>{{ p.nome }}</h3>
       <p>{{ p.durata_min | number:'1.0-2' }}</p>
       <a [routerLink]="['/brano', p.id]">Vedi dettaglio</a>
+      <button (click)="selezione.aggiungi(p)">Aggiungi alla selezione</button>
     </div>
   } @empty { <p>Nessun brano</p> }
 }

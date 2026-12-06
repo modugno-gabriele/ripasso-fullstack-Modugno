@@ -13,4 +13,8 @@ private http = inject(HttpClient);
   }
   getBrano(id: number): Observable<Brano> {
     return this.http.get<Brano>(`${this.url}/${id}`);
-   }}
+   }
+  creaPlaylist(o: { utente: string; totale: number; brani: number[] })
+    : Observable<{ id: number }> {
+  return this.http.post<{ id: number }>('/api/playlist', o);
+}}

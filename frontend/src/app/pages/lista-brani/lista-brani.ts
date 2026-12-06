@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { BranoService } from '../../services/brano-service';
 import { Brano } from '../../models/brano.model';
-
+import { SelezioneService } from '../../services/selezione-service';
 
 @Component({
   selector: 'app-lista-brani',
@@ -15,6 +15,7 @@ export class ListaBrani implements OnInit {
   brani = signal<Brano[]>([]);
   loading = signal(true);
   errore = signal('');
+  selezione = inject(SelezioneService);
 
   ngOnInit() {
     this.service.getBrani().subscribe({

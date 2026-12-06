@@ -1,10 +1,9 @@
-
 import { Component, inject,signal,OnInit} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BranoService } from '../../services/brano-service';
 import { ActivatedRoute } from '@angular/router';
 import { Brano } from '../../models/brano.model';
-
+import { SelezioneService } from '../../services/selezione-service';
 
 @Component({
   imports: [RouterLink],
@@ -17,6 +16,7 @@ export class DettaglioBrano implements OnInit {
   private service = inject(BranoService);
   brano = signal<Brano | null>(null);
   errore = signal('');
+  selezione = inject(SelezioneService);
 
   ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
